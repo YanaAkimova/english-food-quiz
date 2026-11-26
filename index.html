@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шеф-Детектив: Кулинарная География • Grill Academy BROIL KING</title>
+  <style>
+    :root {
+      --primary: #d31e25;
+      --primary-hover: #b5161c;
+      --accent-dark: #141416;
+      --gold: #d4af37;
+      --success: #10b981;
+      --error: #ef4444;
+      --background: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #27272a 0%, #09090b 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 14px;
+    }
+
+    .quiz-container {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 760px;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 175, 55, 0.25);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      margin-bottom: 20px;
+      background: #141416;
+      border-radius: 12px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo img.mk-header-logo {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-logo img.bk-header-logo {
+      height: 36px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 26px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .brand-badge-right {
+      font-size: 0.78rem;
+      color: #d4af37;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Стартовый экран */
+    .start-screen {
+      text-align: center;
+      padding: 8px 4px 6px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .start-hero-badge {
+      display: inline-block;
+      background: #fef2f2;
+      color: var(--primary);
+      border: 1px solid #fecaca;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .start-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .start-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin: 0 auto 22px;
+      line-height: 1.5;
+    }
+
+    .name-form-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      max-width: 480px;
+      margin: 0 auto 20px;
+      text-align: left;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(211, 30, 37, 0.14);
+    }
+
+    .input-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .start-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #d31e25 0%, #a31217 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px rgba(211, 30, 37, 0.3);
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(211, 30, 37, 0.4);
+    }
+
+    .secondary-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .secondary-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* Игровой экран */
+    header.quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      background: #fef2f2;
+      color: var(--primary);
+      border: 1px solid #fecaca;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      letter-spacing: 0.03em;
+    }
+
+    .score-box {
+      font-weight: 700;
+      color: #b45309;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 9999px;
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b 0%, #d31e25 100%);
+      transition: width 0.3s ease;
+    }
+
+    .question-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 18px;
+      color: var(--accent-dark);
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      text-align: left;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #fff5f5;
+      transform: translateY(-2px);
+    }
+
+    .option-btn.correct {
+      background: #ecfdf5;
+      border-color: var(--success);
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: #fef2f2;
+      border-color: var(--error);
+      color: #991b1b;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .explanation-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #fff5f5;
+      border-left: 4px solid var(--primary);
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .explanation-text {
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .next-btn {
+      margin-top: 20px;
+      width: 100%;
+      background: linear-gradient(135deg, #d31e25 0%, #a31217 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .next-btn:hover {
+      opacity: 0.95;
+    }
+
+    /* Финальный экран и Сертификат */
+    .result-screen {
+      text-align: center;
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .result-summary {
+      margin-bottom: 16px;
+    }
+
+    .result-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--accent-dark);
+    }
+
+    .result-score {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .result-rank {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 16px;
+      border-radius: 9999px;
+    }
+
+    .cert-editor-bar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cert-editor-bar label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cert-editor-bar input,
+    .cert-editor-bar select {
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .cert-editor-bar input {
+      flex: 1;
+      min-width: 200px;
+      max-width: 280px;
+    }
+
+    .cert-editor-bar input:focus,
+    .cert-editor-bar select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .certificate-preview-wrapper {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      border: 2px solid #d4af37;
+      margin-bottom: 18px;
+      background: #111827;
+    }
+
+    #certificate-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .download-btn {
+      background: linear-gradient(135deg, #d31e25 0%, #a31217 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(211, 30, 37, 0.3);
+    }
+
+    .print-btn {
+      background: #18181b;
+      color: #ffffff;
+      border: 1px solid #3f3f46;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .restart-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .restart-btn:hover {
+      background: #e2e8f0;
+    }
+
+    #confetti-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .quiz-container {
+        box-shadow: none;
+        max-width: 100%;
+        padding: 0;
+      }
+      .brand-bar,
+      .result-summary,
+      .cert-editor-bar,
+      .cert-actions,
+      #confetti-canvas {
+        display: none !important;
+      }
+      .certificate-preview-wrapper {
+        border: none;
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Верхняя шапка с обоими фирменными логотипами: mkitchen.ru и Broil King -->
+    <div class="brand-bar">
+      <div class="brand-logo">
+        <img class="mk-header-logo" id="header-mk-logo" alt="Мужская Кухня mkitchen.ru">
+        <div class="brand-divider"></div>
+        <img class="bk-header-logo" id="header-bk-logo" alt="Broil King">
+      </div>
+      <span class="brand-badge-right">Grill Academy • Broil King</span>
+    </div>
+
+    <!-- Стартовый экран -->
+    <div id="start-screen" class="start-screen">
+      <span class="start-hero-badge">🔥 Кулинарное расследование</span>
+      <h1 class="start-title">О чём говорят названия блюд?<br><span style="font-size:1.2rem;color:#d31e25;">Гастрономический урок в Академии гриля</span></h1>
+      <p class="start-desc">
+        Готовим с шеф-поваром пиццу «Пепперони» и десерт «Красный бархат», а затем разгадываем исторические и географические загадки кулинарии в викторине <strong>«Шеф-Детектив»</strong> и получаем именной сертификат <strong>Grill Academy BROIL KING</strong>!
+      </p>
+
+      <div class="name-form-box">
+        <label class="input-label" for="participant-name-start">First &amp; Last Name / Имя и Фамилия (для сертификата):</label>
+        <input
+          type="text"
+          id="participant-name-start"
+          class="text-input"
+          placeholder="e.g. Ivan Ivanov"
+          autocomplete="name"
+        >
+        <p class="input-hint">Имя отображается на английском сертификате и может быть изменено в финале.</p>
+      </div>
+
+      <div class="start-actions">
+        <button class="primary-btn" id="start-btn">Начать расследование ➔</button>
+        <button class="secondary-btn" id="preview-cert-btn">🏅 Предпросмотр сертификата</button>
+      </div>
+    </div>
+
+    <!-- Игровой экран -->
+    <div id="game-screen" style="display: none;">
+      <header class="quiz-header">
+        <span class="badge" id="question-counter-badge">Вопрос 1 из 10</span>
+        <div class="score-box">⭐ Баллы: <span id="score">0</span></div>
+      </header>
+
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <h2 class="question-title" id="question-text">Загрузка вопроса...</h2>
+
+      <div class="options-grid" id="options-container"></div>
+
+      <div class="explanation-box" id="explanation-box">
+        <div class="explanation-title">💡 Кулинарный факт:</div>
+        <div class="explanation-text" id="explanation-text"></div>
+      </div>
+
+      <button class="next-btn" id="next-btn">Следующий вопрос ➔</button>
+    </div>
+
+    <!-- Финальный экран с английским сертификатом -->
+    <div id="result-screen" class="result-screen">
+      <div class="result-summary">
+        <h2 class="result-title">Quiz Completed! / Расследование завершено!</h2>
+        <p class="result-score" id="result-score">Your Score: 10 / 10 points</p>
+        <div class="result-rank" id="result-rank">Rank: Master Grill Detective</div>
+      </div>
+
+      <div class="cert-editor-bar">
+        <label for="participant-name-final">Full Name:</label>
+        <input
+          type="text"
+          id="participant-name-final"
+          placeholder="Enter First & Last Name"
+        >
+        <label for="logo-mode-select">Header Logos:</label>
+        <select id="logo-mode-select">
+          <option value="both" selected>mkitchen.ru + Broil King (Оба логотипа)</option>
+          <option value="broilking">Broil King (Фирменный логотип)</option>
+          <option value="mkitchen">mkitchen.ru (Мужская Кухня)</option>
+        </select>
+      </div>
+
+      <div class="certificate-preview-wrapper">
+        <canvas id="certificate-canvas" width="1600" height="1130"></canvas>
+      </div>
+
+      <div class="cert-actions">
+        <button class="download-btn" id="download-cert-btn">📥 Download Certificate (PNG)</button>
+        <button class="print-btn" id="print-cert-btn">🖨️ Print / Save PDF</button>
+        <button class="restart-btn" id="restart-btn">Restart Quiz 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Оригинальные фирменные логотипы с сайта https://mkitchen.ru/ (встроены в Base64)
+    const MKITCHEN_LOGO_DATA_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUYAAAArCAYAAAAEyiHAAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMDY3IDc5LjE1Nzc0NywgMjAxNS8wMy8zMC0yMzo0MDo0MiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTUgKFdpbmRvd3MpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjdDMjM5OEI2RjhCNjExRTg4RjIxQTBDNjI5NTZDQkIxIiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjdDMjM5OEI3RjhCNjExRTg4RjIxQTBDNjI5NTZDQkIxIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6N0MyMzk4QjRGOEI2MTFFODhGMjFBMEM2Mjk1NkNCQjEiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6N0MyMzk4QjVGOEI2MTFFODhGMjFBMEM2Mjk1NkNCQjEiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz7bQgnQAAATpElEQVR42uxdC7yNVRbfV5L3o1JMNaEUZaSMnkw0SqMHhTxSRElqppLeo/LqJQmFit6h94PeU8N4FCE0QuVV3UIkIq+uO2t1/9/cddbZ3+vcc+89rv3//dbvnPPt/e1vf3uvvfZaa6+9T1Zubq4pCObVqX8ufTRqvGLJYOPg4OBQAlAqDWW0IBpIAvJI15wODg4lAaULoCnyvfcR9cWlBkRfuyZ1cHDYKwUjCcVa9PE80ani8krXnA4ODnulKU1CsRN9LFJCcSFRFqWd6JrUwcFhrxGMJPRY8N1LXycSVVLJdYk+IzrBNamDg8PeZErfT9TPJ618QUxzBwcHhz1OYyRNsa1FKG4gelZd60t5q7pmdXBwKNGCkQQd57lXXV5O1JhoG5EMhKxNNMOF7jg4OJR0jZHDcI5W1zo2XrFkNX3+QDSFaJVIO5boUxKOrVzzOjg4lFTBWEf9ziahOA/fHyT6gqgJ0XsiD5vTk0k4nuWa2MHBoSQKxiz1uyYJvCr8hQTkZjaz6XM9fZ7DZrTIty/RSNfEDg4OexqywvZKkxBkM3qpujyK6AlL9quJLlfXqkCAOuzZ4MlwF9GvrikcSrxgnFu7XtsIGuMEorIpPqM9UU5A+lISnEvT+E7X4Jl+6EG0IkI5fYguCki/jqhpyLP4gI0t+F7R5Plj/fAU0ftEQ03e/nMOgVpFNIboUZW3EdFDIfX/p9Lgs1DnnkSHol6Tie4kWme5vybRlbAEGhKVwXWe5Bbi3ieJ1qv7xhEFLb7NQN1sfML1qwtLZirRHURLQt5zmMlbCPSwAn0cFwcRXUDEmxRqEFWIcM8C1DllkOIRxq9baHyca7mPY4YHgBeYtz4nGoK+mRTEZ1TeUzGefzn61A9fU3mXo6wwvlxAea+jfIMxdvywhvJ1EnU8MqQOBpbru5Z22o8+zsPzamOCDwXHHb5WyML35ZB07ty70vg8bsTTA9I7Et0ToZx/mORFJ4mqEZ5VWn0PyjsVwqiLuHYc0VgIsv7q2aeH1P9Ai5Z/tdIAe+P6OosA5UFWzlJuZaJmIBaqgyHMvcnvz6i3H362XOuHMrSgnBgiGKtgIiwjrnG7DDLRt6iWRf5r4f4paoTx0CbLYG9OH2+r/uH+4AXPZRH4LM7zK4akV43Jl4wGIflWx6yDp1joduoOvjowbqeUMiUP60M01C4RymgcIhRZ29oKgbI1Yj1yLNqVEVoYp/2X6Dcf7a+F+L1VaKI2sLn7i/h9jhKKHrYTfamE4miTt6hWLkI7VcAkM8XkB/mvCcifa9FOW5u8zQM2fBzy/HZKKMrJL6pi8BYEcypCcV0R8OsaNdhr0ccrPv3zCdFOou98ymLe2hDx+TmwWLaBP/3GwSr1+3ui3T7514p2y436ziF18Ph4k2qnu2DRHJhKv5ZEwcgaTCWYYX6zVb2QMoJM6BOgqXxKdDdms6Y+AlgKJ/5eB50o0RnlPUy0g+hDosWW8h4XQuBT3NPEkq8F3v9DoRE9YhFQi6E9SEF8K7RIo0xTvn420V+IusEKkIzNaR3E96oWt8EkXO8lrh1i8jYJZFnqNtvkhYOZEO3fhs4ReYXdJWdYBu94ooGwZgbAPLW9y0UFZVacY1rR4l74ii0ISq8nBntpaNH7q7ysHXNs8SzK/z3RYej3D1S+/1DaKMvzh6t8zF/lKK02EWug1dCvWoAOovS2oqy59FHf0m+ziA6g9I7I1wv8q11E04iqU/rJqo7LhIWmwe6PSpTnNdFOjSzjn8fdixizXr++od0CbJ1RWQeXFpoIz9w3ikzPEG0kakNUK83C60fBVKsKQTjyDPNtiNboJzizQgbWSsuMONPkhSvJ2M2bLIzZwST6arMtroaz8XkmhIsnDI+AueeZnLuN/Zi3Vap+bBYfLn7vgAb5obrvGDCLFgA9TeKCy3TwRgcwmmw3af5tsAiczSr/ODXIfwIfzo7oE2zpk9YQk1+Y77q3ZQC3smjjtZR7YK3NxC2AcNxOgzlba/10XWtOPEFJocH93IvyjbeUuYPKHAI+8nAGXWsswu1YiOxDH13V7Y9Qnl2iLH7Oe5R3kHJ73UXXXqT0VUoxOURZQxdTnp9U/X6he/X7/YwIF1sb8YS5nO5J4ndK01ZWL8WPXGZTCFhtareRlhjl+b0fStGXqUz0/XVV+FvsKDXJ2/7SgQXec1WjFiZ2RdQITyE6zOe+IAxUv1tafG3d1e/HfExnA6F6k8WkPijGO1fHYJK40SIUDfyF0ie6BNqh3yr0mwEmUxRcKSYBz3S7MKJQ9PpQWjzvxNQaq0G7MWoy25KJZhAWW/RkfptNKAphwhrYDHVZb+3liaCG+M0T2gsB1ph0b5ST1ghO19Ium6uKcIzLMSwxQgvFOD7GuYopugitId34oBh4a5b4zv7D4yOYYcwkn8cof5ploBmh8TVTAvexkDLZ7Jkjfle2COAgDMA9so8fseTjPG0tQnhnQNmsea5OsS/YJHrAUtdpMcropDSnq5SbIszPuL/l2vwMFYploaDIiYstlPsj3D5EWy3wU/pN1uNZg/URtDnQLqWLqDWV1x5m/mNKpkykeyYUQ5MdoJswbgGlxEvzIHhVpJ1PL3sMXeedLZPTWGlWiV8phsb6t0lcEbUNnH2UNvmiiXdi0BCLD+yP+N5NpXEbrAkpzxvwUjPj0Ig/RahLfeXPs5XloZlJXMTYErHPu8HHw/RRxDbiNn7aJIbDTIfvJyq4TU+TvjMI6X9FnPyMSfb1GjWJZBKGwNXhgRcvusG8DDPT31UCn9u/LwRuNWVKcnljQ8pjn3MfdXkktFlpIa0GvxUHdhS0X0tZNBTpA3oUPggOXdmapkq/hcYtavC7vqRMMb2rp7kyVZ8zEeOehCY8WzHhdXj2pdqPE7FMZuqHVZkjUVfbos/JSBuBvB7GQmO0QS9GfRbRhTAdLhimb0LyHop6sQCUhxxvhHWSk6K2yPAc769aJiY/ZJvkVeVzM0gYVuSwHCKefK7XExKNobUxyhqkfvegcveHdSQnxLep3NAwJ8rD42KiuMRhZv3VJMx+xU3F1HbzC9qvpdULz6UGY02mHS7xwHuArl9P1ztjABRkJXu3sQf3FgVYwPHfMVyB3xzseZLJC3HQ7gPGCvhTysd8zj0m0V/bC9qUXABZZPH9BKE/tLMqQoA398k70XKNhc/tAeXrkIbvCqH92wm+MkoDjvs8LfC89vb8nqWEW+RW4x8awru3bhG/h0FYTjHB4SRFgSNg5WgMtwUyh4DbZYnJ96lWQLu3T3GyNtAGT1V87WEw1XFmCu/cguTMgjS03Thl+XWlchej7XakojEyrlUmJ0eqsz/obczU2wpQ4WFUsYXFxGjloeFIzaaD+F4GJqGH5zE4yqXAhIvEb2bC0SrP6JhlNoipuWpU9WFgD/oddxZhv1SKmZ+12xOUduD16QaY1dLkPinERJ2vJs83MZGwC2kB6PxM0iTj3oBVZf33xrxI0kQpAu/FKHOTz2S71vKsqKgMczyIotSNLbdHLQrLJpJlX7LwhQAeGFkwYrm6s/JF3QCGWwamfC+Fl54aorUUNsrhnaQzuLNoA16dq6YEYyqMmGuSd9bIVe7NMNHjuAAKehgHuwyGB6T/FmHCLCyMChHaYWb0qyG/gwL6t0Dzft5iXdQXg7FaBgnGK/Bf7nHB/vLlatKQGAMBGgnYaneTJelgU3y+Ra3RsrUgfclc57qiXw+LozF6DttLld+H1eaF8F3xcv4l8FvNi2B2sLnaVsZGFQM8zeQ55Rs5zTLgPsUkUDHFZzETfuWT9pSJ56/lfmisrr2NfrA5yp9Eml75bxGg+eiYw+qF0P4LUK+RyuqohDaJKoy1YDzH5Ps5X1dWgIG5GFQ2r7B2NYl+z0zAerTXCJO8t38cCaZYfYRYv/t8krcb+6EwQeDDqxv6pA1FkHVc8M6v60Mo6vvmEnEda5lw/3cSSgcU/Dy93Dr4rOTy91mgqOD7L6fyivtUFk/ILYaAP05oFLwo0caiLaZ6cAbPvHdDSGmMiSnM9enpazDYt8FE1kHKbB6sQtoqZYKzS+Rdi6msGadhIbQ/h+J4By6sVBpsc6Q9GFIGWyt6q+YpIffURPlhq+ba5H7L5IcU3WISg/eLAtmII2btjEPmZgoBfzBMxQtjlsnRAP0tmtJEHYAdoi22MomHZ7DfjuvYTbilJiGYPI4SsJzyPxTy7OEx37mm0o6zTX5AO8fR3hxZY1S2eoOYpp8Hdqh3pjK6ZIBQ1H40aTrxggD7FisIoTYpVX+OeobefcOB1XFOEroNg0BigInm52U/sY5zYzOijyWvdpT/weQdBhGGhbAWmLrHeK+RJnHRy2AiOTbkvo4p9kXY1j0eyH0t9ZkKWlOcjEvj5xOLK+QCrFjHKYcnxGGWpIdjCMUDLRM++xQ5YF/uuz/aZMZ5rLeo36PFppalsUxp1ZjMFC+lUKGNKd5XWJBxcxOE+V9daWU8GaxNw/N2QTuTiLPqV8cyWNlHNC6mANIhKXea5ABY1iznhDCUjXeOKoBGfZlJjDfbDxOw32EOtq2ad/uYW/0tgjHokIguSoviBZlZGWZac5yg3gI6igTV4THL0XvYZ9MYjxPYPh5amBEW2H1Y7e2l8vZANEuxAMeVtVea7eNR7o3yZ1hlTOIuBR7wfATQeWDuPmAsNmlkUDAHIV9hMhPZJvH4JTko0rUFsqLyd31r4gXKDzPJJ8dwqNNvMcrgxQW9EFQVwlFDa5ftTHJQusSRBXA1GMzWeotbI5O8X9vDqaqfstEeD1mINRi5BYwXT/7qU+6hFnfFqExjWFhdPUyiP/93/yz+sC4qLtMaVAxBw24b6afmuvTy1g6wBVFrk2PpvjrFIBR57PBOHBnL+wLV8ce0CEaTd95dXfGb9x3yKR1T+MBLIl7Nmgh1v69JDAwelMF/p2oTgOwPeSNN2ul4k3hW3agYQo1PfNFb9Hjx4oUU6jLGYtLzZKaDul+BX03iSZhZ8lQTDgzmhbf309BO7FPU27VuNvaFEK15vGaCF/30OaMXq9/9IBTmKHfFelM422DTIRynW6yO5ibiYbk0FvlAiRvEpe+jvivdW98k+4DHUp1mWdpVCh8OwZlA9xfJWZf0nDZEbClxDHILiwUVCYF/bYCVL15d9Rz4/MJ1gyLa6Z6hJnGj+gjPiVxEaAOVnje0y8Dl3zAIWcD0xjutUVrPBAygY6DNNDHJfwbGgbKfQVtZaTE/r4N5LicdXtxgxgrztXY3+acN68MiZiCNfYe1oRXZzo38Cu/Jux2+QN43TPI2wm/APHz4wtNCs+KwrAaWum0D2fYYr0edWUvjEA52avNiRnk16XyMgegdfMCLKUNN8tFfG5F3GrTsfjCJKquJYryPf6wHfF4nque/hAlqPtwSNk3mepN/CjUL6VY+7zIHwndUQQcyLKsmqs89fp1J4+cG5K2K53W1uG1mway9Qe51xv8zMU+UM8k+856U94mQ+nljoblJ9ndze06mMp5FXh5LHBv6N5N8QMcX6NN+sEY64Z3l4uB2vPNHVOYdog41YNEcb+FNdgPx4imf4D2P8o439hPc36T0NqLNe6JfZZvnYGzPD9MYB6qK94+wzWewmjGuporUK0LByLNEa5O8m6M0GuJK/N5kMW29RSb2nXX0GTj14Tqw+XbKgnlKKabtaqL9VwpriRca+wk6TYUGejjqYDtMty6Y7iiR17a3+o94xwuUQOL2s52+U85HKM6GAFom/HUtTPKOIdaiW0K4e2hoEYqegG4t3rGHSd7v2sj4H8l/vhKK3vO745nlMWFofKAEXeeAd2lh7Dt5UuHXcyx97vFrT+UG6WopY1+4t/pY3BtZmKi1UHzZ2KMmNLyxcLAlrYNqg7KwGutb8h6Dd6kKHmhpkjct8P0cPqe3z9aAlWKbsGuBDzweP9bHddZbtfl5ljZns5sXHXuVUrPDaUTPEX1ONFv5CPmUmVDHPwRnf9XBw01mQq5OrzPpP/XnGzD9dLPngLW/MyEU/PZW50JD6Qyzd6XZs1BR+SB58hqLiSnHlCzok69z4Hu7OMohFHsgvrdMds3oXX+IU8j/TWkShBwlHnTCyeMm+krdPjBH5CzVmir3ThE0DGs2+4Xk+Vn4WCsL02WLmIHD/gxpi8VnWA8zzk6o+PNiDrQKJnj1lJl8NyabsFCirRjwYXl3meCA8xqYjasj7zpMkn5xb5VMosM76HllTPBe9ByYV359Ifssajv+avLjOGuhvit9ygl7F7/nxzGlw/g117PSsMgSdlLMJi3w6D7vgGSe9OZGXYDAvWFjYZcXq0h5s0z41tXNGKNBfL5b/rMoDrIJ2zr6K8KRvJAiXlTLtr1rhDbPE4yU8WyTfNBnusExTg2KefeLg4ODQyg8U1pGf2+HWTE5zc9iX8U1rskdHBz2FMEot1Xxcel8HPn5Jv0+tzvj7vF0cHBwKGqUVgLydx+F+C7/mIbDRS5J4Rm8SvV3fGf/A4eR9HZN7+DgkKnwfIwc1+UdA8/b4TiGiMM5bhVCkw957Bv3ASKOytMUefHgeCprkWt+BweHTDalZZCsd3LH7SI9xyQf/BgJlvCddJwv6ODg4FDogpEDPZ/xycNL/33i/v2gAsc/yn/bO500yXau+R0cHDJWMCLuqbvJ20q3yOTHj/EOiDMo/bGCPAR/u8h+xacFNXDN7+DgkIn4nwADAK2/sd24jp4/AAAAAElFTkSuQmCC";
+    const BROILKING_LOGO_DATA_URI = "data:image/png;base64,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";
+
+    const mkLogoImg = new Image();
+    const bkLogoImg = new Image();
+    let logosLoaded = 0;
+
+    function onLogoLoad() {
+      logosLoaded++;
+      if (resultScreen.style.display === 'block') {
+        redrawCurrentCertificate();
+      }
+    }
+
+    mkLogoImg.onload = onLogoLoad;
+    bkLogoImg.onload = onLogoLoad;
+    mkLogoImg.src = MKITCHEN_LOGO_DATA_URI;
+    bkLogoImg.src = BROILKING_LOGO_DATA_URI;
+
+    document.getElementById('header-mk-logo').src = MKITCHEN_LOGO_DATA_URI;
+    document.getElementById('header-bk-logo').src = BROILKING_LOGO_DATA_URI;
+
+    // Вопросы без подсказок «топоним» и «антропоним»
+    const questions = [
+      {
+        question: "🍗 Почему популярные куриные крылышки назвали «Buffalo wings»?",
+        options: [
+          "Острый соус к ним изначально делали для мяса бизона (buffalo)",
+          "Их назвали в честь города Баффало в штате Нью-Йорк (США)",
+          "Их придумал шеф-повар по прозвищу «Бизон»",
+          "Их готовили только на ранчо с дикими бизонами"
+        ],
+        correct: 1,
+        explanation: "Название произошло от американского города Баффало в штате Нью-Йорк, где в 1964 году в баре Anchor Bar впервые подали крылышки по этому рецепту. Мясо бизонов тут ни при чём!"
+      },
+      {
+        question: "🍕 В какой стране на самом деле изобрели знаменитую «Гавайскую пиццу» (Hawaiian pizza)?",
+        options: [
+          "На Гавайских островах (США)",
+          "В Италии",
+          "В Канаде (провинция Онтарио)",
+          "В Англии"
+        ],
+        correct: 2,
+        explanation: "Пиццу с ананасами и ветчиной создал греческий эмигрант Сэм Панопулос в Канаде (город Чатем) в 1962 году. Слово «Hawaiian» он позаимствовал с этикетки банки консервированных ананасов."
+      },
+      {
+        question: "🥩 Откуда получило своё название праздничное блюдо «Beef Wellington» (говядина «Веллингтон»)?",
+        options: [
+          "От столицы Новой Зеландии — города Веллингтон",
+          "В честь британского полководца герцога Веллингтона",
+          "В честь фермера Томаса Веллингтона",
+          "От острова Веллингтон у берегов Чили"
+        ],
+        correct: 1,
+        explanation: "Запечённая говяжья вырезка в слоёном тесте названа в честь британского полководца и государственного деятеля Артура Уэлсли, 1-го герцога Веллингтона."
+      },
+      {
+        question: "🥧 В английском графстве Бедфордшир придумали старинный пирожок «Bedfordshire clanger». В чём его кулинарный секрет?",
+        options: [
+          "Он треугольной формы и подаётся внутри бульона",
+          "С одного конца в нём сытная мясная начинка, а с другого — сладкая фруктовая",
+          "В него добавляют лепестки английских садовых роз",
+          "Тесто для него замешивают исключительно на ключевой воде"
+        ],
+        correct: 1,
+        explanation: "Такой пирожок брали на работу ремесленники и фермеры: в одной выпечке сразу сочетались и основной обед (мясо с овощами), и десерт (яблоки или джем)."
+      },
+      {
+        question: "🥣 Почему густой лондонский суп из колотого гороха прозвали «London Particular»?",
+        options: [
+          "Его подавали только в закрытом клубе британского парламента",
+          "Его густоту и жёлто-зелёный цвет сравнивали со знаменитым лондонским туманом (смогом)",
+          "Особый сорт гороха выращивали только в королевских парках Лондона",
+          "По старинному рецепту его нужно было томить ровно 24 часа"
+        ],
+        correct: 1,
+        explanation: "В XIX веке плотный лондонский туман в шутку называли «London particular», а затем это меткое выражение перенесли на наваристый гороховый суп с копчёностями."
+      },
+      {
+        question: "🍰 «Boston cream pie» буквально переводится как «бостонский кремовый пирог». А что это за блюдо на самом деле?",
+        options: [
+          "Бисквитный торт с заварным кремом и шоколадной глазурью",
+          "Открытый слоёный пирог с сыром и ветчиной",
+          "Хрустящее овсяное печенье с ореховой начинкой",
+          "Сливочное мороженое в вафельном рожке"
+        ],
+        correct: 0,
+        explanation: "Хотя в названии сохранилось слово «pie» (пирог), это классический двухслойный бисквитный торт. В XIX веке коржи для тортов и пирогов часто выпекали в одинаковых формах."
+      },
+      {
+        question: "🥗 «Salisbury steak» (бифштекс Солсбери) получил своё название в честь:",
+        options: [
+          "Древнего английского города Солсбери",
+          "Американского врача Джеймса Солсбери",
+          "Средневекового замка Солсбери",
+          "Полярного путешественника Джона Солсбери"
+        ],
+        correct: 1,
+        explanation: "Врач Джеймс Солсбери в конце XIX века активно рекомендовал блюдо из рубленой жареной говядины с подливкой как основу здорового и питательного рациона."
+      },
+      {
+        question: "🍓 Из каких ингредиентов готовят знаменитый английский десерт «Eton mess» («Итонский беспорядок»)?",
+        options: [
+          "Из запечённых яблок, лесного мёда и грецких орехов",
+          "Из свежей клубники, взбитых сливок и хрустящих кусочков безе",
+          "Из шоколадного бисквита, карамели и бананов",
+          "Из домашнего творога, изюма и корицы"
+        ],
+        correct: 1,
+        explanation: "Десерт появился в Итонском колледже. По легенде, торт-безе с клубникой случайно уронили во время крикетного матча, но подали гостям в чашах — и блюдо стало хитом."
+      },
+      {
+        question: "🍫 Канадский десерт «Nanaimo bar» (пирожное «Нанаймо») славится необычным способом приготовления. Каким именно?",
+        options: [
+          "Его запекают на открытом огне на кедровой доске",
+          "Его собирают из трёх слоёв и охлаждают без выпекания в духовке",
+          "Его обжаривают в кипящем кленовом сиропе",
+          "Его готовят на водяной бане в течение трёх часов"
+        ],
+        correct: 1,
+        explanation: "Пирожное из города Нанаймо (Британская Колумбия) готовится без выпечки: орехово-кокосовая основа, сливочный заварной крем посередине и слой шоколадной глазури сверху."
+      },
+      {
+        question: "🥬 Откуда произошло название знаменитого американского «Салата Кобб» (Cobb salad)?",
+        options: [
+          "От кукурузного початка (по-английски «corncob»)",
+          "В честь владельца голливудского ресторана Боба Кобба",
+          "В честь старинного фермерского рынка Кобб-Маркет",
+          "От названия округа Кобб в штате Джорджия"
+        ],
+        correct: 1,
+        explanation: "Владелец голливудского ресторана «Brown Derby» Роберт (Боб) Кобб в 1937 году поздно вечером приготовил ужин из продуктов, найденных в холодильнике: зелени, курицы, бекона, томатов, яиц и авокадо."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+    let participantName = "";
+
+    const startScreen = document.getElementById('start-screen');
+    const gameScreen = document.getElementById('game-screen');
+    const resultScreen = document.getElementById('result-screen');
+    const nameInputStart = document.getElementById('participant-name-start');
+    const nameInputFinal = document.getElementById('participant-name-final');
+    const logoModeSelect = document.getElementById('logo-mode-select');
+
+    let audioCtx = null;
+    function playSound(type) {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        } else {
+          osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+          osc.frequency.setValueAtTime(175, audioCtx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.3);
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById('start-btn').addEventListener('click', () => {
+      participantName = nameInputStart.value.trim();
+      startScreen.style.display = 'none';
+      gameScreen.style.display = 'block';
+      loadQuestion();
+    });
+
+    document.getElementById('preview-cert-btn').addEventListener('click', () => {
+      participantName = nameInputStart.value.trim() || 'Alexey Smirnov';
+      score = 10;
+      startScreen.style.display = 'none';
+      showResults();
+    });
+
+    nameInputStart.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        document.getElementById('start-btn').click();
+      }
+    });
+
+    function loadQuestion() {
+      answered = false;
+      const q = questions[currentQuestion];
+
+      document.getElementById('question-counter-badge').textContent = `Вопрос ${currentQuestion + 1} из ${questions.length}`;
+      document.getElementById('question-text').textContent = q.question;
+
+      const progress = (currentQuestion / questions.length) * 100;
+      document.getElementById('progress-bar').style.width = `${progress}%`;
+
+      document.getElementById('explanation-box').style.display = 'none';
+      document.getElementById('next-btn').style.display = 'none';
+
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<strong>${String.fromCharCode(65 + idx)})</strong> <span>${opt}</span>`;
+        btn.onclick = () => selectOption(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectOption(index) {
+      if (answered) return;
+      answered = true;
+
+      const q = questions[currentQuestion];
+      const buttons = document.querySelectorAll('.option-btn');
+
+      buttons.forEach(btn => btn.disabled = true);
+
+      if (index === q.correct) {
+        buttons[index].classList.add('correct');
+        score++;
+        document.getElementById('score').textContent = score;
+        playSound('correct');
+      } else {
+        buttons[index].classList.add('wrong');
+        buttons[q.correct].classList.add('correct');
+        playSound('wrong');
+      }
+
+      const expBox = document.getElementById('explanation-box');
+      document.getElementById('explanation-text').textContent = q.explanation;
+      expBox.style.display = 'block';
+
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.style.display = 'block';
+      if (currentQuestion === questions.length - 1) {
+        nextBtn.textContent = 'Get Certificate / Получить сертификат 🏆';
+      } else {
+        nextBtn.textContent = 'Следующий вопрос ➔';
+      }
+    }
+
+    document.getElementById('next-btn').onclick = () => {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    };
+
+    function getRankTitleEn(points) {
+      if (points >= 9) return 'Master Grill Detective';
+      if (points >= 6) return 'Culinary Geography Expert';
+      return 'Junior Grill Explorer';
+    }
+
+    function redrawCurrentCertificate() {
+      const rank = getRankTitleEn(score);
+      const displayName = (participantName && participantName.trim()) ? participantName.trim() : 'Quiz Participant';
+      renderCertificate(displayName, score, questions.length, rank, logoModeSelect.value);
+    }
+
+    function showResults() {
+      gameScreen.style.display = 'none';
+      resultScreen.style.display = 'block';
+
+      const rank = getRankTitleEn(score);
+      const ptsWord = score === 1 ? 'Point' : 'Points';
+      document.getElementById('result-score').textContent = `Final Score: ${score} / ${questions.length} ${ptsWord}`;
+      document.getElementById('result-rank').textContent = `Awarded Rank: 🔥 ${rank}`;
+
+      nameInputFinal.value = participantName;
+      redrawCurrentCertificate();
+
+      if (score >= 6) {
+        launchConfetti();
+      }
+    }
+
+    nameInputFinal.addEventListener('input', (e) => {
+      participantName = e.target.value;
+      redrawCurrentCertificate();
+    });
+
+    logoModeSelect.addEventListener('change', () => {
+      redrawCurrentCertificate();
+    });
+
+    // Генерация английского сертификата с фирменными логотипами mkitchen.ru и Broil King
+    function renderCertificate(fullName, userScore, maxScore, rankTitle, logoMode) {
+      const canvas = document.getElementById('certificate-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      // 1. Темный премиальный фон
+      const bgGrad = ctx.createRadialGradient(W / 2, H * 0.28, 80, W / 2, H / 2, W * 0.78);
+      bgGrad.addColorStop(0, '#232326');
+      bgGrad.addColorStop(0.55, '#141417');
+      bgGrad.addColorStop(1, '#09090b');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Декоративный узор решетки гриля
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+      ctx.lineWidth = 2;
+      for (let i = -H; i < W + H; i += 44) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + H, H);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(i + H, 0);
+        ctx.lineTo(i, H);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Мягкое фирменное красно-огненное свечение сверху
+      const glowTop = ctx.createRadialGradient(W / 2, 0, 20, W / 2, 0, 520);
+      glowTop.addColorStop(0, 'rgba(211, 30, 37, 0.26)');
+      glowTop.addColorStop(1, 'rgba(211, 30, 37, 0)');
+      ctx.fillStyle = glowTop;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Двойная золотая и фирменная красная рамка
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(44, 44, W - 88, H - 88);
+
+      ctx.strokeStyle = 'rgba(211, 30, 37, 0.75)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(62, 62, W - 124, H - 124);
+
+      // Угловые золотые акценты
+      const corners = [
+        [44, 44, 1, 1],
+        [W - 44, 44, -1, 1],
+        [44, H - 44, 1, -1],
+        [W - 44, H - 44, -1, -1]
+      ];
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 5;
+      corners.forEach(([cx, cy, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(cx + dx * 12, cy + dy * 52);
+        ctx.lineTo(cx + dx * 12, cy + dy * 12);
+        ctx.lineTo(cx + dx * 52, cy + dy * 12);
+        ctx.stroke();
+      });
+
+      // 3. Фирменные логотипы mkitchen.ru и Broil King в шапке сертификата
+      if (logoMode === 'both') {
+        const mkW = 410;
+        const mkH = mkLogoImg.naturalWidth ? (mkLogoImg.naturalHeight / mkLogoImg.naturalWidth) * mkW : 54;
+        const bkW = 240;
+        const bkH = bkLogoImg.naturalWidth ? (bkLogoImg.naturalHeight / bkLogoImg.naturalWidth) * bkW : 109;
+        const gap = 70;
+        const totalW = mkW + gap + bkW;
+        const startX = (W - totalW) / 2;
+        const centerY = 144;
+
+        if (mkLogoImg.complete && mkLogoImg.naturalWidth > 0) {
+          ctx.drawImage(mkLogoImg, startX, centerY - mkH / 2, mkW, mkH);
+        }
+
+        // Золотой вертикальный разделитель между логотипами
+        const divX = startX + mkW + gap / 2;
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.65)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(divX, centerY - 42);
+        ctx.lineTo(divX, centerY + 42);
+        ctx.stroke();
+
+        if (bkLogoImg.complete && bkLogoImg.naturalWidth > 0) {
+          ctx.drawImage(bkLogoImg, startX + mkW + gap, centerY - bkH / 2, bkW, bkH);
+        }
+      } else if (logoMode === 'broilking' && bkLogoImg.complete && bkLogoImg.naturalWidth > 0) {
+        const targetW = 275;
+        const targetH = (bkLogoImg.naturalHeight / bkLogoImg.naturalWidth) * targetW;
+        ctx.drawImage(bkLogoImg, (W - targetW) / 2, 86, targetW, targetH);
+      } else if (logoMode === 'mkitchen' && mkLogoImg.complete && mkLogoImg.naturalWidth > 0) {
+        const targetW = 460;
+        const targetH = (mkLogoImg.naturalHeight / mkLogoImg.naturalWidth) * targetW;
+        ctx.drawImage(mkLogoImg, (W - targetW) / 2, 118, targetW, targetH);
+      }
+
+      // Подзаголовок организации на английском
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#d4af37';
+      ctx.font = 'bold 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('GRILL ACADEMY  •  BROIL KING', W / 2, 248);
+
+      // Декоративная золотая линия
+      const lineGrad = ctx.createLinearGradient(W / 2 - 300, 0, W / 2 + 300, 0);
+      lineGrad.addColorStop(0, 'rgba(212,175,55,0)');
+      lineGrad.addColorStop(0.5, '#d4af37');
+      lineGrad.addColorStop(1, 'rgba(212,175,55,0)');
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 300, 275);
+      ctx.lineTo(W / 2 + 300, 275);
+      ctx.stroke();
+
+      // 4. Заголовок CERTIFICATE OF ACHIEVEMENT
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 62px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('CERTIFICATE OF ACHIEVEMENT', W / 2, 365);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('THIS IS TO CERTIFY THAT', W / 2, 425);
+
+      // 5. Имя и Фамилия участника
+      let displayFontSize = 62;
+      if (fullName.length > 26) displayFontSize = 46;
+      else if (fullName.length > 20) displayFontSize = 54;
+
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = `bold ${displayFontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+      ctx.fillText(fullName, W / 2, 515);
+
+      // Золотая черта под именем
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 390, 542);
+      ctx.lineTo(W / 2 + 390, 542);
+      ctx.stroke();
+
+      // 6. Описание квиза на английском
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '400 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('has successfully completed the interactive culinary quiz', W / 2, 602);
+
+      ctx.fillStyle = '#ef4444';
+      ctx.font = 'bold 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('“Chef Detective: Edible Geography”', W / 2, 650);
+
+      // 7. Блок с баллами и званием на английском
+      const boxW = 700;
+      const boxH = 148;
+      const boxX = (W - boxW) / 2;
+      const boxY = 695;
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 2;
+      roundRect(ctx, boxX, boxY, boxW, boxH, 20, true, true);
+
+      const ptsWordUpper = userScore === 1 ? 'POINT' : 'POINTS';
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = '800 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(
+        `FINAL SCORE: ${userScore} / ${maxScore} ${ptsWordUpper}`,
+        W / 2,
+        boxY + 62
+      );
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`Awarded Rank: ${rankTitle}`, W / 2, boxY + 114);
+
+      // 8. Нижний колонтитул на английском: Date of Issue, Official Broil King Badge, Signature
+      const footerY = 980;
+      const todayStrEn = new Date().toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+
+      // Левый блок — Date of Issue
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '600 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(todayStrEn, 330, footerY - 15);
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(180, footerY);
+      ctx.lineTo(480, footerY);
+      ctx.stroke();
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('Date of Issue', 330, footerY + 32);
+
+      // Центральный блок — Фирменный логотип Broil King в золотом обрамлении + статус CERTIFIED
+      if (bkLogoImg.complete && bkLogoImg.naturalWidth > 0) {
+        const sealW = 190;
+        const sealH = (bkLogoImg.naturalHeight / bkLogoImg.naturalWidth) * sealW;
+        const sealX = (W - sealW) / 2;
+        const sealY = footerY - sealH - 6;
+
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(sealX - 6, sealY - 6, sealW + 12, sealH + 12);
+
+        ctx.drawImage(bkLogoImg, sealX, sealY, sealW, sealH);
+      }
+      ctx.fillStyle = '#d4af37';
+      ctx.font = 'bold 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('★ GRILL ACADEMY CERTIFIED ★', W / 2, footerY + 32);
+
+      // Правый блок — Authorized Signature
+      ctx.fillStyle = '#d4af37';
+      ctx.font = 'italic 32px Georgia, serif';
+      ctx.fillText('Grill Academy Broil King', W - 330, footerY - 15);
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W - 480, footerY);
+      ctx.lineTo(W - 180, footerY);
+      ctx.stroke();
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('Grill Academy BROIL KING • mkitchen.ru', W - 330, footerY + 32);
+    }
+
+    function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    // Скачивание сертификата в PNG
+    document.getElementById('download-cert-btn').addEventListener('click', () => {
+      const canvas = document.getElementById('certificate-canvas');
+      const cleanName = (participantName.trim() || 'Participant').replace(/\s+/g, '_');
+      const link = document.createElement('a');
+      link.download = `Certificate_Broil_King_${cleanName}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // Печать / Сохранение в PDF
+    document.getElementById('print-cert-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Перезапуск квиза
+    document.getElementById('restart-btn').addEventListener('click', () => {
+      currentQuestion = 0;
+      score = 0;
+      document.getElementById('score').textContent = '0';
+      resultScreen.style.display = 'none';
+      startScreen.style.display = 'block';
+    });
+
+    // Генератор конфетти
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+
+      const particles = Array.from({ length: 75 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height / 3,
+        vx: (Math.random() - 0.5) * 13,
+        vy: (Math.random() - 0.8) * 12,
+        color: ['#d31e25', '#f59e0b', '#d4af37', '#10b981', '#ffffff'][Math.floor(Math.random() * 5)],
+        size: Math.random() * 6 + 4,
+        gravity: 0.24,
+        alpha: 1
+      }));
+
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.alpha -= 0.012;
+
+          if (p.alpha > 0) {
+            active = true;
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = p.alpha;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
+        });
+
+        if (active) requestAnimationFrame(render);
+      }
+      render();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Афиша-приглашение • Академия гриля BROIL KING • 6 «А» класс Гимназия №11</title>
+  <style>
+    :root {
+      --red: #d31e25;
+      --red-dark: #991b1b;
+      --gold: #d4af37;
+      --gold-light: #fef3c7;
+      --bg-dark: #0f0f12;
+      --card-dark: #18181c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #1e1e24;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 40px;
+    }
+
+    .toolbar {
+      width: 100%;
+      max-width: 820px;
+      background: #27272f;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .toolbar-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-download {
+      background: linear-gradient(135deg, #d31e25 0%, #a31217 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(211, 30, 37, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-download:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-print {
+      background: #141417;
+      color: #f8fafc;
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .poster-wrapper {
+      width: 100%;
+      max-width: 820px;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      border: 2px solid var(--gold);
+      background: #09090b;
+    }
+
+    #poster-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: #09090b;
+        padding: 0;
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+        overflow: hidden;
+      }
+      .toolbar {
+        display: none !important;
+      }
+      .poster-wrapper {
+        width: 210mm;
+        height: 297mm;
+        max-width: none;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        page-break-inside: avoid;
+      }
+      #poster-canvas {
+        width: 210mm;
+        height: 297mm;
+        object-fit: contain;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-title">✨ Афиша-приглашение для 6 «А» класса (Гимназия № 11)</div>
+    <div class="toolbar-actions">
+      <button class="btn-download" id="download-poster-btn">📥 Скачать афишу (PNG HD)</button>
+      <button class="btn-print" id="print-poster-btn">🖨️ Распечатать / Сохранить в PDF</button>
+    </div>
+  </div>
+
+  <div class="poster-wrapper">
+    <canvas id="poster-canvas" width="1200" height="1700"></canvas>
+  </div>
+
+  <script>
+    const MKITCHEN_LOGO_DATA_URI = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUYAAAArCAYAAAAEyiHAAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNi1jMDY3IDc5LjE1Nzc0NywgMjAxNS8wMy8zMC0yMzo0MDo0MiAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIDIwMTUgKFdpbmRvd3MpIiB4bXBNTTpJbnN0YW5jZUlEPSJ4bXAuaWlkOjdDMjM5OEI2RjhCNjExRTg4RjIxQTBDNjI5NTZDQkIxIiB4bXBNTTpEb2N1bWVudElEPSJ4bXAuZGlkOjdDMjM5OEI3RjhCNjExRTg4RjIxQTBDNjI5NTZDQkIxIj4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6N0MyMzk4QjRGOEI2MTFFODhGMjFBMEM2Mjk1NkNCQjEiIHN0UmVmOmRvY3VtZW50SUQ9InhtcC5kaWQ6N0MyMzk4QjVGOEI2MTFFODhGMjFBMEM2Mjk1NkNCQjEiLz4gPC9yZGY6RGVzY3JpcHRpb24+IDwvcmRmOlJERj4gPC94OnhtcG1ldGE+IDw/eHBhY2tldCBlbmQ9InIiPz7bQgnQAAATpElEQVR42uxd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";
+    const BROILKING_LOGO_DATA_URI = "data:image/png;base64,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";
+
+    const mkLogo = new Image();
+    const bkLogo = new Image();
+    let loadedCount = 0;
+
+    function checkLoad() {
+      loadedCount++;
+      drawPoster();
+    }
+
+    mkLogo.onload = checkLoad;
+    bkLogo.onload = checkLoad;
+    mkLogo.src = MKITCHEN_LOGO_DATA_URI;
+    bkLogo.src = BROILKING_LOGO_DATA_URI;
+
+    function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    function drawPoster() {
+      const canvas = document.getElementById('poster-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+
+      // 1. Глубокий премиальный фон с огненным и золотым свечением
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#18181c');
+      bgGrad.addColorStop(0.45, '#101014');
+      bgGrad.addColorStop(1, '#09090b');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Диагональная текстура решетки гриля
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.022)';
+      ctx.lineWidth = 2;
+      for (let i = -H; i < W + H; i += 48) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + H, H);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(i + H, 0);
+        ctx.lineTo(i, H);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Верхнее красно-огненное свечение
+      const topGlow = ctx.createRadialGradient(W / 2, 120, 40, W / 2, 180, 640);
+      topGlow.addColorStop(0, 'rgba(211, 30, 37, 0.34)');
+      topGlow.addColorStop(0.6, 'rgba(234, 88, 12, 0.12)');
+      topGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = topGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Нижнее золотое свечение
+      const botGlow = ctx.createRadialGradient(W / 2, H - 200, 40, W / 2, H - 200, 560);
+      botGlow.addColorStop(0, 'rgba(212, 175, 55, 0.18)');
+      botGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = botGlow;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Двойная золотая и красная парадная рамка
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(36, 36, W - 72, H - 72);
+
+      ctx.strokeStyle = 'rgba(211, 30, 37, 0.8)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(52, 52, W - 104, H - 104);
+
+      // Угловые золотые орнаменты
+      const corners = [
+        [36, 36, 1, 1],
+        [W - 36, 36, -1, 1],
+        [36, H - 36, 1, -1],
+        [W - 36, H - 36, -1, -1]
+      ];
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 5;
+      corners.forEach(([cx, cy, dx, dy]) => {
+        ctx.beginPath();
+        ctx.moveTo(cx + dx * 12, cy + dy * 54);
+        ctx.lineTo(cx + dx * 12, cy + dy * 12);
+        ctx.lineTo(cx + dx * 54, cy + dy * 12);
+        ctx.stroke();
+      });
+
+      // 3. Шапка с фирменными логотипами mkitchen.ru и Broil King
+      const mkW = 390;
+      const mkH = mkLogo.naturalWidth ? (mkLogo.naturalHeight / mkLogo.naturalWidth) * mkW : 51;
+      const bkW = 230;
+      const bkH = bkLogo.naturalWidth ? (bkLogo.naturalHeight / bkLogo.naturalWidth) * bkW : 104;
+      const gap = 64;
+      const totalLogoW = mkW + gap + bkW;
+      const startX = (W - totalLogoW) / 2;
+      const logoCenterY = 135;
+
+      if (mkLogo.complete && mkLogo.naturalWidth > 0) {
+        ctx.drawImage(mkLogo, startX, logoCenterY - mkH / 2, mkW, mkH);
+      }
+
+      // Золотой вертикальный разделитель
+      const divX = startX + mkW + gap / 2;
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.7)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(divX, logoCenterY - 40);
+      ctx.lineTo(divX, logoCenterY + 40);
+      ctx.stroke();
+
+      if (bkLogo.complete && bkLogo.naturalWidth > 0) {
+        ctx.drawImage(bkLogo, startX + mkW + gap, logoCenterY - bkH / 2, bkW, bkH);
+      }
+
+      // Плашка "АКАДЕМИЯ ГРИЛЯ BROIL KING ПРИГЛАШАЕТ"
+      ctx.fillStyle = 'rgba(211, 30, 37, 0.22)';
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 1.8;
+      roundRect(ctx, (W - 640) / 2, 212, 640, 48, 24, true, true);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('🔥 АКАДЕМИЯ ГРИЛЯ BROIL KING ПРИГЛАШАЕТ 🔥', W / 2, 244);
+
+      // 4. Главный заголовок (Вариант Б с шеф-поваром)
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 56px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('О ЧЁМ ГОВОРЯТ', W / 2, 336);
+      ctx.fillText('НАЗВАНИЯ БЛЮД?', W / 2, 402);
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = '800 33px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('ГАСТРОНОМИЧЕСКИЙ УРОК В АКАДЕМИИ ГРИЛЯ', W / 2, 456);
+
+      // Подзаголовок с шеф-поваром
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '500 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('Готовим с шеф-поваром пиццу «Пепперони» и десерт «Красный бархат»,', W / 2, 506);
+      ctx.fillText('а затем разгадываем исторические и географические загадки кулинарии!', W / 2, 540);
+
+      // 5. Персональный блок приглашения для 6 «А» класса Гимназии № 11
+      const guestBoxX = 90;
+      const guestBoxY = 576;
+      const guestBoxW = W - 180;
+      const guestBoxH = 195;
+
+      const guestGrad = ctx.createLinearGradient(guestBoxX, guestBoxY, guestBoxX + guestBoxW, guestBoxY + guestBoxH);
+      guestGrad.addColorStop(0, 'rgba(212, 175, 55, 0.16)');
+      guestGrad.addColorStop(0.5, 'rgba(211, 30, 37, 0.18)');
+      guestGrad.addColorStop(1, 'rgba(212, 175, 55, 0.16)');
+      ctx.fillStyle = guestGrad;
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 2.5;
+      roundRect(ctx, guestBoxX, guestBoxY, guestBoxW, guestBoxH, 22, true, true);
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('★ СПЕЦИАЛЬНОЕ ПРИГЛАШЕНИЕ ★', W / 2, guestBoxY + 42);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('6 «А» КЛАСС • ГБОУ СО «ГИМНАЗИЯ № 11»', W / 2, guestBoxY + 92);
+
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('(Базовая школа РАН)', W / 2, guestBoxY + 128);
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '600 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('Классный руководитель: Логинова Елена Александровна', W / 2, guestBoxY + 168);
+
+      // 6. Программа мастер-класса (3 карточки)
+      ctx.fillStyle = '#d4af37';
+      ctx.font = '800 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('В ПРОГРАММЕ ГАСТРОНОМИЧЕСКОГО УРОКА:', W / 2, 822);
+
+      const steps = [
+        {
+          icon: '🍕',
+          badge: 'ЭТАП 1 • КУЛИНАРНАЯ ПРАКТИКА С ШЕФ-ПОВАРОМ',
+          title: 'Пицца «Пепперони» и десерт «Красный бархат»',
+          desc: 'Под руководством шеф-повара ребята своими руками приготовят ароматную пиццу «Пепперони» и легендарный бархатный десерт Red Velvet.'
+        },
+        {
+          icon: '🕵️‍♂️',
+          badge: 'ЭТАП 2 • ВИКТОРИНА «ШЕФ-ДЕТЕКТИВ»',
+          title: 'Топонимы и антропонимы в названиях блюд английского происхождения',
+          desc: 'Узнаем, какие блюда названы в честь городов и регионов (топонимы), а какие хранят имена исторических личностей (антропонимы).'
+        },
+        {
+          icon: '🏆',
+          badge: 'ЭТАП 3 • МЕЖДУНАРОДНОЕ НАГРАЖДЕНИЕ',
+          title: 'Именной сертификат Grill Academy BROIL KING',
+          desc: 'Каждый участник получит персональный сертификат с указанием Имени, Фамилии, набранных баллов и звания!'
+        }
+      ];
+
+      let cardY = 850;
+      const cardX = 90;
+      const cardW = W - 180;
+      const cardH = 162;
+
+      steps.forEach((st) => {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.45)';
+        ctx.lineWidth = 1.8;
+        roundRect(ctx, cardX, cardY, cardW, cardH, 18, true, true);
+
+        // Круг под иконку
+        ctx.beginPath();
+        ctx.arc(cardX + 68, cardY + cardH / 2, 42, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(211, 30, 37, 0.22)';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#d4af37';
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.font = '44px -apple-system, BlinkMacSystemFont, "Segoe UI Emoji", sans-serif';
+        ctx.fillText(st.icon, cardX + 68, cardY + cardH / 2 + 15);
+
+        // Текст карточки
+        ctx.textAlign = 'left';
+        const textX = cardX + 132;
+        ctx.fillStyle = '#f97316';
+        ctx.font = '800 18px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(st.badge, textX, cardY + 38);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = st.title.length > 50
+          ? '800 23px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+          : '800 27px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(st.title, textX, cardY + 74);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '400 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        wrapText(ctx, st.desc, textX, cardY + 108, cardW - 155, 27);
+
+        cardY += cardH + 22;
+      });
+
+      // 7. Нижний блок с адресом и временем
+      const infoY = 1425;
+      const infoH = 155;
+      ctx.fillStyle = 'rgba(211, 30, 37, 0.16)';
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 2.5;
+      roundRect(ctx, 90, infoY, W - 180, infoH, 20, true, true);
+
+      // Левая половина — Адрес
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('📍 МЕСТО ПРОВЕДЕНИЯ', 390, infoY + 44);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('г. Самара, ул. Куйбышева, 128', 390, infoY + 88);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('«Мужская кухня» • Академия гриля Broil King', 390, infoY + 124);
+
+      // Разделитель
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.5)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(720, infoY + 24);
+      ctx.lineTo(720, infoY + infoH - 24);
+      ctx.stroke();
+
+      // Правая половина — Дата и Время
+      ctx.fillStyle = '#f59e0b';
+      ctx.font = '800 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('📅 ДАТА И ВРЕМЯ НАЧАЛА', 915, infoY + 42);
+
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = '900 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('28 ноября в 11:30', 915, infoY + 94);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('Ждём юных шеф-детективов!', 915, infoY + 132);
+
+      // Подвал афиши
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('mkitchen.ru  •  Академия гриля BROIL KING в Самаре  •  +7 (846) 201-01-85', W / 2, 1628);
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        const metrics = ctx.measureText(testLine);
+        if (metrics.width > maxWidth && n > 0) {
+          ctx.fillText(line, x, y);
+          line = words[n] + ' ';
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line, x, y);
+    }
+
+    document.getElementById('download-poster-btn').addEventListener('click', () => {
+      const canvas = document.getElementById('poster-canvas');
+      const link = document.createElement('a');
+      link.download = 'Afisha_Broil_King_6A_Gimnaziya11.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+
+    document.getElementById('print-poster-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    drawPoster();
+  </script>
+</body>
+</html>
