@@ -629,9 +629,9 @@
       </div>
 
       <div class="cert-actions">
-        <button class="download-btn" id="download-cert-btn">📥 Download Certificate (PNG)</button>
-        <button class="print-btn" id="print-cert-btn">🖨️ Print / Save PDF</button>
-        <button class="restart-btn" id="restart-btn">Restart Quiz 🔄</button>
+        <button class="download-btn" id="download-pdf-btn">📄 Скачать сертификат (PDF)</button>
+        <button class="print-btn" id="download-cert-btn">🖼️ Скачать сертификат (PNG)</button>
+        <button class="restart-btn" id="restart-btn">Пройти ещё раз 🔄</button>
       </div>
     </div>
   </div>
@@ -1194,19 +1194,113 @@
       if (stroke) ctx.stroke();
     }
 
+    // Генерация одностраничного PDF напрямую из Canvas (без внешних библиотек, работает на всех устройствах)
+    function downloadCanvasAsPdf(canvas, filename, pageW, pageH) {
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.98);
+      const base64 = dataUrl.split(',')[1];
+      const binStr = atob(base64);
+      const jpegBytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) {
+        jpegBytes[i] = binStr.charCodeAt(i);
+      }
+
+      const imgW = canvas.width;
+      const imgH = canvas.height;
+      const chunks = [];
+      let offset = 0;
+      const offsets = [0];
+      const enc = new TextEncoder();
+
+      function pushStr(s) {
+        const b = enc.encode(s);
+        chunks.push(b);
+        offset += b.length;
+      }
+      function pushBytes(b) {
+        chunks.push(b);
+        offset += b.length;
+      }
+      function startObj(id) {
+        offsets[id] = offset;
+        pushStr(id + ' 0 obj\n');
+      }
+      function endObj() {
+        pushStr('\nendobj\n');
+      }
+
+      pushStr('%PDF-1.4\n');
+      pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+      startObj(1);
+      pushStr('<< /Type /Catalog /Pages 2 0 R >>');
+      endObj();
+
+      startObj(2);
+      pushStr('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+      endObj();
+
+      startObj(3);
+      pushStr(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+      endObj();
+
+      startObj(4);
+      pushStr(`<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+      pushBytes(jpegBytes);
+      pushStr('\nendstream');
+      endObj();
+
+      const contentStr = `q\n${pageW} 0 0 ${pageH} 0 0 cm\n/Im0 Do\nQ\n`;
+      const contentBytes = enc.encode(contentStr);
+      startObj(5);
+      pushStr(`<< /Length ${contentBytes.length} >>\nstream\n`);
+      pushBytes(contentBytes);
+      pushStr('endstream');
+      endObj();
+
+      const xrefOffset = offset;
+      pushStr('xref\n0 6\n0000000000 65535 f \n');
+      for (let i = 1; i <= 5; i++) {
+        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      }
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+      const pdfBytes = new Uint8Array(offset);
+      let pos = 0;
+      for (const c of chunks) {
+        pdfBytes.set(c, pos);
+        pos += c.length;
+      }
+
+      const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
+    // Скачивание готового сертификата в PDF (1 лист А4 альбомной ориентации)
+    document.getElementById('download-pdf-btn').addEventListener('click', () => {
+      redrawCurrentCertificate();
+      const canvas = document.getElementById('certificate-canvas');
+      const cleanName = (participantName.trim() || 'Participant').replace(/\s+/g, '_');
+      downloadCanvasAsPdf(canvas, `Certificate_Broil_King_${cleanName}.pdf`, 841.89, 595.28);
+    });
+
     // Скачивание сертификата в PNG
     document.getElementById('download-cert-btn').addEventListener('click', () => {
+      redrawCurrentCertificate();
       const canvas = document.getElementById('certificate-canvas');
       const cleanName = (participantName.trim() || 'Participant').replace(/\s+/g, '_');
       const link = document.createElement('a');
       link.download = `Certificate_Broil_King_${cleanName}.png`;
       link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
       link.click();
-    });
-
-    // Печать / Сохранение в PDF
-    document.getElementById('print-cert-btn').addEventListener('click', () => {
-      window.print();
+      document.body.removeChild(link);
     });
 
     // Перезапуск квиза

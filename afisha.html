@@ -148,8 +148,8 @@
   <div class="toolbar">
     <div class="toolbar-title">✨ Афиша-приглашение для 6 «А» класса (Гимназия № 11)</div>
     <div class="toolbar-actions">
-      <button class="btn-download" id="download-poster-btn">📥 Скачать афишу (PNG HD)</button>
-      <button class="btn-print" id="print-poster-btn">🖨️ Распечатать / Сохранить в PDF</button>
+      <button class="btn-download" id="download-poster-pdf-btn">📄 Скачать афишу (PDF на 1 листе)</button>
+      <button class="btn-print" id="download-poster-btn">🖼️ Скачать афишу (PNG HD)</button>
     </div>
   </div>
 
@@ -488,16 +488,108 @@
       ctx.fillText(line, x, y);
     }
 
+    function downloadCanvasAsPdf(canvas, filename, pageW, pageH) {
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.98);
+      const base64 = dataUrl.split(',')[1];
+      const binStr = atob(base64);
+      const jpegBytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) {
+        jpegBytes[i] = binStr.charCodeAt(i);
+      }
+
+      const imgW = canvas.width;
+      const imgH = canvas.height;
+      const chunks = [];
+      let offset = 0;
+      const offsets = [0];
+      const enc = new TextEncoder();
+
+      function pushStr(s) {
+        const b = enc.encode(s);
+        chunks.push(b);
+        offset += b.length;
+      }
+      function pushBytes(b) {
+        chunks.push(b);
+        offset += b.length;
+      }
+      function startObj(id) {
+        offsets[id] = offset;
+        pushStr(id + ' 0 obj\n');
+      }
+      function endObj() {
+        pushStr('\nendobj\n');
+      }
+
+      pushStr('%PDF-1.4\n');
+      pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+      startObj(1);
+      pushStr('<< /Type /Catalog /Pages 2 0 R >>');
+      endObj();
+
+      startObj(2);
+      pushStr('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+      endObj();
+
+      startObj(3);
+      pushStr(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+      endObj();
+
+      startObj(4);
+      pushStr(`<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
+      pushBytes(jpegBytes);
+      pushStr('\nendstream');
+      endObj();
+
+      const contentStr = `q\n${pageW} 0 0 ${pageH} 0 0 cm\n/Im0 Do\nQ\n`;
+      const contentBytes = enc.encode(contentStr);
+      startObj(5);
+      pushStr(`<< /Length ${contentBytes.length} >>\nstream\n`);
+      pushBytes(contentBytes);
+      pushStr('endstream');
+      endObj();
+
+      const xrefOffset = offset;
+      pushStr('xref\n0 6\n0000000000 65535 f \n');
+      for (let i = 1; i <= 5; i++) {
+        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      }
+      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`);
+
+      const pdfBytes = new Uint8Array(offset);
+      let pos = 0;
+      for (const c of chunks) {
+        pdfBytes.set(c, pos);
+        pos += c.length;
+      }
+
+      const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
+    document.getElementById('download-poster-pdf-btn').addEventListener('click', () => {
+      drawPoster();
+      const canvas = document.getElementById('poster-canvas');
+      downloadCanvasAsPdf(canvas, 'Afisha_Broil_King_6A_Gimnaziya11.pdf', 595.28, 841.89);
+    });
+
     document.getElementById('download-poster-btn').addEventListener('click', () => {
+      drawPoster();
       const canvas = document.getElementById('poster-canvas');
       const link = document.createElement('a');
       link.download = 'Afisha_Broil_King_6A_Gimnaziya11.png';
       link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
       link.click();
-    });
-
-    document.getElementById('print-poster-btn').addEventListener('click', () => {
-      window.print();
+      document.body.removeChild(link);
     });
 
     drawPoster();
